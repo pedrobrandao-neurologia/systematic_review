@@ -173,6 +173,31 @@ ggsave("rob_summary.png", width = 8, height = 4, dpi = 300)
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output file: `outputs/05_rob_assessment_YYYY-MM-DD.xlsx`
+
+Every risk of bias judgment must include:
+
+| Column | Requirement |
+|--------|-------------|
+| Study ID | First author + year |
+| DOI | `https://doi.org/...` — clickable link to the source |
+| Domain | The specific RoB domain being assessed |
+| Judgment | Low / Some concerns / High (or tool-specific levels) |
+| Supporting evidence | Direct quote or specific observation from the study |
+| Source location | Page, section, or table where the evidence was found |
+
+### Traceability
+
+A peer reviewer must be able to:
+1. Click the DOI to open the original article
+2. Go to the cited page/section
+3. Find the evidence supporting the RoB judgment
+4. Independently verify whether the judgment is appropriate
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -180,10 +205,13 @@ Phase 5 checklist:
 □ Appropriate RoB tool selected for study design
 □ Assessment performed independently by 2 reviewers
 □ Domain-level judgments recorded with supporting justification
+□ DOI included for every assessed study
+□ Source location (page/section) documented for each judgment
 □ Overall judgment derived per study (and per outcome if applicable)
 □ Disagreements resolved and documented
 □ Traffic light plot generated
 □ Summary plot generated
 □ Results table prepared for manuscript
 □ Sensitivity analysis planned for studies at high/unclear risk
+□ Output file generated: outputs/05_rob_assessment_YYYY-MM-DD.xlsx
 ```

@@ -19,6 +19,9 @@ Create a standardized spreadsheet (.xlsx) with the following structure:
 |---|---|
 | Study ID | First author + year (e.g., "Smith 2023") |
 | Full reference | Complete citation |
+| **DOI** | **`https://doi.org/10.xxxx/xxxxx` — MANDATORY for every study** |
+| **PMID** | **PubMed ID (if available)** |
+| **Full-text access method** | **How full text was obtained (see Phase 8)** |
 | Country | Country where study was conducted |
 | Study design | RCT, cohort, case-control, cross-sectional, etc. |
 | Setting | Hospital, outpatient, community, etc. |
@@ -68,6 +71,8 @@ Create a standardized spreadsheet (.xlsx) with the following structure:
 | Effect estimate | If reported (OR, RR, MD, HR, etc.) |
 | 95% CI | Lower–upper |
 | P-value | As reported |
+| **Data source location** | **Page number, table number, or figure from which this data was extracted** |
+| **Data conversion applied?** | **If data was converted (e.g., median→mean), document the original values and method** |
 
 ---
 
@@ -150,18 +155,49 @@ If HR not directly reported, extract from Kaplan-Meier curves using Tierney et a
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output files
+
+1. **`outputs/04_data_extraction_YYYY-MM-DD.xlsx`** — the complete extraction spreadsheet
+2. **`outputs/04_full_text_access_log_YYYY-MM-DD.md`** — how each full text was obtained
+
+### Data Traceability
+
+**Every single data point must be traceable to its source.** For each number extracted:
+- The DOI links directly to the article
+- The "Data source location" field specifies exactly where in the article (e.g., "Table 2, row 3" or "Results section, paragraph 2, page 1245")
+- If data was converted, both the original and converted values are recorded with the method used
+
+### Full-Text Access Log
+
+Document how each article's full text was obtained (see Phase 8 for details):
+- Open Access via PMC
+- Institutional subscription
+- Interlibrary loan
+- Author contact (with date of request and response)
+- Preprint server
+- Not obtained (must be listed as exclusion in PRISMA diagram)
+
+---
+
 ## Deliverable Checklist
 
 ```
 Phase 4 checklist:
 □ Extraction form designed with all required fields
 □ Form created as .xlsx with separate sheets
+□ DOI included for every study (mandatory)
+□ Full-text access method documented for every study
 □ Pilot testing completed on 3–5 studies
 □ Form revised based on pilot
 □ Extraction completed independently by 2 reviewers
 □ Discrepancies resolved and documented
 □ Data conversions performed where needed (SE→SD, median→mean, etc.)
+□ Data source location documented for every extracted data point
 □ Missing data: authors contacted with documentation
 □ Master extraction dataset finalized
 □ Units standardized across studies
+□ Output files generated: 04_data_extraction.xlsx + 04_full_text_access_log.md
+□ All data points independently verifiable via DOI + page/table reference
 ```

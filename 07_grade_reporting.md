@@ -183,6 +183,51 @@ The manuscript must report all 27 PRISMA 2020 items. Key items by section:
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output files
+
+1. **`outputs/07_GRADE_SoF_YYYY-MM-DD.xlsx`** — GRADE evidence profiles and SoF tables
+2. **`outputs/07_PRISMA_checklist_YYYY-MM-DD.xlsx`** — completed PRISMA 2020 checklist with page numbers
+
+### GRADE Transparency
+
+Every GRADE downgrade/upgrade decision must include:
+| Outcome | Domain | Rating change | Specific rationale | Evidence |
+|---------|--------|---------------|-------------------|----------|
+
+Example:
+```
+Outcome: Motor function (UPDRS-III)
+Domain: Inconsistency
+Rating: Downgraded by 1 (-1 serious)
+Rationale: I² = 72%, prediction interval crosses null (-8.5 to +1.2)
+Evidence: See forest plot Figure 3 and heterogeneity statistics in outputs/06_meta_analysis_results.md
+```
+
+### Supplementary Materials Checklist
+
+The following must be available as supplementary materials with the manuscript:
+- Complete search strategies for all databases
+- List of excluded studies at full-text stage with reasons and DOI links
+- Complete data extraction spreadsheet
+- Full-text access log
+- R code for all analyses
+- PRISMA 2020 checklist
+- Audit summary report (Phase 8)
+
+### AI Disclosure in Manuscript
+
+Include in the Methods section:
+```
+This systematic review was conducted with AI assistance (Claude, Anthropic)
+for the following tasks: [specify]. All AI-assisted outputs were independently
+verified by human reviewers. Complete audit trail available in supplementary
+materials.
+```
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -190,15 +235,20 @@ Phase 7 checklist:
 □ GRADE assessment completed for each outcome
 □ Summary of Findings table created
 □ GRADE evidence profiles prepared (detailed version)
+□ Every GRADE judgment includes specific rationale and evidence
 □ PRISMA 2020 checklist completed with page/section numbers
 □ Manuscript follows standard SR structure
 □ All forest plots and funnel plots included as figures
 □ RoB figures included
 □ PRISMA flow diagram included
 □ Search strategy in supplement
-□ Excluded studies list in supplement
+□ Excluded studies list in supplement (with DOI links)
 □ Limitations discussed (review-level, not just study-level)
 □ Conclusions do not exceed the evidence
 □ Registration number reported
 □ No vote-counting in results
+□ AI assistance disclosed in methods section
+□ Output files generated: 07_GRADE_SoF.xlsx + 07_PRISMA_checklist.xlsx
+□ Audit summary completed (Phase 8)
+□ All supplementary materials prepared
 ```
