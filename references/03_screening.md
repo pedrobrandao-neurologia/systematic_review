@@ -166,6 +166,46 @@ Report κ values for both title/abstract and full-text screening in the results 
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output file: `outputs/03_screening_log_YYYY-MM-DD.xlsx`
+
+**Every article must be individually traceable.** The screening log must include:
+- A unique sequential number for each record
+- Complete citation with DOI link (`https://doi.org/...`)
+- PMID link if DOI unavailable (`https://pubmed.ncbi.nlm.nih.gov/XXXXXXXX/`)
+- Decision from each reviewer independently
+- Final decision with rationale for any conflicts
+- Specific exclusion reason (using standardized categories)
+
+### DOI Requirement for Screening
+
+When Claude assists with screening using PubMed MCP tools:
+1. `mcp__PubMed__search_articles` returns PMIDs
+2. `mcp__PubMed__get_article_metadata` returns DOIs for each PMID
+3. Every entry in the screening log must have a clickable DOI
+
+**If an article has no DOI**, use the most specific available identifier:
+- PMID: `https://pubmed.ncbi.nlm.nih.gov/XXXXXXXX/`
+- PMCID: `https://www.ncbi.nlm.nih.gov/pmc/articles/PMCXXXXXXX/`
+- ClinicalTrials.gov: `https://clinicaltrials.gov/study/NCTXXXXXXXX`
+- For gray literature: provide the most direct URL available
+
+### AI-Assisted Screening Disclosure
+
+If Claude performed or assisted with title/abstract screening:
+```markdown
+## AI Screening Disclosure
+- Claude screened N abstracts using eligibility criteria defined in the protocol
+- Abstracts were accessed via PubMed API (abstracts are publicly available)
+- All screening decisions include explicit rationale
+- Human reviewer [name] independently verified [all / a random sample of N] decisions
+- Inter-rater agreement between AI and human reviewer: κ = [value]
+- Conflicts resolved by [method]
+```
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -179,4 +219,8 @@ Phase 3 checklist:
 □ PRISMA 2020 flow diagram completed with all required numbers
 □ Inter-rater reliability (κ) calculated for both screening stages
 □ Reference lists of included studies checked for additional studies
+□ Output file generated: outputs/03_screening_log_YYYY-MM-DD.xlsx
+□ Every article has a DOI or PMID link
+□ AI screening disclosure included (if applicable)
+□ PRISMA flow diagram numbers match screening log totals
 ```

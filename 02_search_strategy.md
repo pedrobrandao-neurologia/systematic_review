@@ -183,6 +183,45 @@ This must be reported in full in the manuscript (typically as a supplementary ap
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output file: `outputs/02_search_strategy_YYYY-MM-DD.md`
+
+This file must contain the complete, reproducible search documentation:
+
+1. **Per-database report**: platform, date, complete search string (every line), number of results, filters applied
+2. **Gray literature report**: source, date, search terms, results
+3. **Total records table**: count per database, total before deduplication
+4. **Sensitivity check**: list of known relevant studies with DOIs, confirming each was retrieved
+
+### Using PubMed MCP Tool for Search
+
+When using Claude to build and execute searches:
+
+```
+1. Use mcp__PubMed__search_articles to execute the PubMed search
+2. Use mcp__PubMed__get_article_metadata to retrieve DOIs and metadata for results
+3. Document the exact query used and the exact results returned
+4. Save the complete list of PMIDs and DOIs retrieved
+```
+
+**Every search result must be saved with its DOI link** so that the search can be independently reproduced and verified.
+
+### Search Reproducibility Statement
+
+Include in the output file:
+```markdown
+## Reproducibility Statement
+This search was executed on [DATE] using [platform/tool].
+The complete search strings are documented above.
+Any researcher can reproduce this search by running the
+identical strings on the same platform.
+Note: Results may vary if run on a different date due to
+database updates.
+```
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -197,4 +236,7 @@ Phase 2 checklist:
 □ All searches run on the same day
 □ Complete search documentation saved
 □ Search strategy ready for manuscript appendix
+□ Output file generated: outputs/02_search_strategy_YYYY-MM-DD.md
+□ All results include DOI links
+□ Reproducibility statement included
 ```

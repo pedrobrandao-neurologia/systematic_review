@@ -291,6 +291,36 @@ When meta-analysis is not appropriate, follow Synthesis Without Meta-Analysis (S
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output file: `outputs/06_meta_analysis_results_YYYY-MM-DD.md`
+
+For every meta-analysis performed, document:
+
+1. **Study-level data table**: Study ID, DOI (clickable), sample sizes, effect estimate, CI, weight
+2. **Pooled estimate**: effect, CI, model, tau method
+3. **Heterogeneity**: I², τ², Q (with df and p), prediction interval
+4. **Sensitivity analyses**: results with explicit comparison to main analysis
+5. **R code**: exact code used, saved as `outputs/06_R_code_YYYY-MM-DD.R`
+
+### Data Verification
+
+Every number in the forest plot must be traceable:
+```
+Forest plot data point → extraction spreadsheet (04_data_extraction.xlsx)
+→ original article (DOI link) → specific table/page
+```
+
+### R Code Reproducibility
+
+The R script must:
+- Be self-contained (load data from the extraction spreadsheet)
+- Include package versions used
+- Produce identical results when re-run
+- Be saved alongside the output file
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -306,4 +336,8 @@ Phase 6 checklist:
 □ Publication bias assessed (funnel plot + Egger/Peters if ≥10 studies)
 □ If narrative synthesis: SWiM guidelines followed
 □ All results documented with effect sizes, CIs, and heterogeneity statistics
+□ Output file generated: outputs/06_meta_analysis_results_YYYY-MM-DD.md
+□ R code saved: outputs/06_R_code_YYYY-MM-DD.R
+□ Every data point traceable via DOI to source article
+□ Forest plot data matches extraction spreadsheet exactly
 ```

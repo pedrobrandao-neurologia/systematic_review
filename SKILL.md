@@ -20,15 +20,16 @@ This skill orchestrates the full pipeline for medical systematic reviews and met
 
 ## Quick Reference
 
-| Phase | Guide | Key Deliverable |
-|-------|-------|-----------------|
-| 1. Research question | [references/01_question_protocol.md](references/01_question_protocol.md) | PICO/PICOTS + Protocol |
-| 2. Search strategy | [references/02_search_strategy.md](references/02_search_strategy.md) | Database-specific searches |
-| 3. Screening | [references/03_screening.md](references/03_screening.md) | PRISMA flow diagram |
-| 4. Data extraction | [references/04_data_extraction.md](references/04_data_extraction.md) | Extraction spreadsheet |
-| 5. Quality assessment | [references/05_quality_assessment.md](references/05_quality_assessment.md) | RoB tables/figures |
-| 6. Data synthesis | [references/06_data_synthesis.md](references/06_data_synthesis.md) | Forest/funnel plots, narrative |
-| 7. GRADE & reporting | [references/07_grade_reporting.md](references/07_grade_reporting.md) | SoF tables, manuscript sections |
+| Phase | Guide | Key Deliverable | Audit Output |
+|-------|-------|-----------------|--------------|
+| 1. Research question | [references/01_question_protocol.md](references/01_question_protocol.md) | PICO/PICOTS + Protocol | `outputs/01_PICO_protocol.md` |
+| 2. Search strategy | [references/02_search_strategy.md](references/02_search_strategy.md) | Database-specific searches | `outputs/02_search_strategy.md` |
+| 3. Screening | [references/03_screening.md](references/03_screening.md) | PRISMA flow diagram | `outputs/03_screening_log.xlsx` |
+| 4. Data extraction | [references/04_data_extraction.md](references/04_data_extraction.md) | Extraction spreadsheet | `outputs/04_data_extraction.xlsx` + access log |
+| 5. Quality assessment | [references/05_quality_assessment.md](references/05_quality_assessment.md) | RoB tables/figures | `outputs/05_rob_assessment.xlsx` |
+| 6. Data synthesis | [references/06_data_synthesis.md](references/06_data_synthesis.md) | Forest/funnel plots, narrative | `outputs/06_meta_analysis_results.md` + R code |
+| 7. GRADE & reporting | [references/07_grade_reporting.md](references/07_grade_reporting.md) | SoF tables, manuscript sections | `outputs/07_GRADE_SoF.xlsx` |
+| 8. Transparency & audit | [references/08_transparency_audit.md](references/08_transparency_audit.md) | Audit summary | `outputs/08_audit_summary.md` |
 
 ---
 
@@ -47,6 +48,7 @@ Before doing anything, determine which phase the user needs help with. Users rar
 | "risk of bias" / "quality assessment" / "RoB2" / "NOS" | Phase 5 |
 | "meta-analysis" / "forest plot" / "heterogeneity" / "I²" | Phase 6 |
 | "GRADE" / "certainty of evidence" / "write the results" | Phase 7 |
+| "audit trail" / "transparency" / "DOI links" / "verify" | Phase 8 |
 
 If unclear, ask which phase they're in before proceeding.
 
@@ -178,6 +180,9 @@ This skill can produce deliverables in multiple formats depending on the task:
 | Forest/funnel plots | R script + .png | R with `meta`/`metafor` packages |
 | SoF/GRADE tables | .docx or .html | Use docx skill |
 | Full manuscript sections | .docx | Use docx skill |
+| Audit summary report | .md | Generated per Phase 8 |
+| Full-text access log | .md | Documents how each article was obtained |
+| AI disclosure statement | text | Included in manuscript methods |
 
 ---
 
@@ -206,9 +211,33 @@ library(estmeansd)   # median/IQR to mean/SD conversion (Wan et al.)
 
 ---
 
+## Step 8: Transparency & Audit Trail
+
+Read [references/08_transparency_audit.md](references/08_transparency_audit.md).
+
+**This phase is NOT optional — it runs in parallel with all other phases.**
+
+Every phase must produce a structured, timestamped output file in the `outputs/` directory. These files constitute the audit trail that makes the review independently verifiable.
+
+**Key requirements:**
+- Every article must have a DOI link (or PMID/URL if no DOI exists)
+- Every extracted data point must reference its source (page, table, figure)
+- Every decision must include explicit rationale
+- AI assistance must be disclosed in the manuscript
+- Full-text access method must be documented for every included study
+- R code must be saved and reproducible
+
+**Deliverables:** Audit summary report, full-text access log, AI disclosure statement.
+
+---
+
 ## Key Principles
 
 **Transparency over completeness.** Document every decision, deviation from protocol, and reason for exclusion. A transparent review with limitations acknowledged is more valuable than an opaque one.
+
+**Complete audit trail.** Every phase produces a structured output file. Every article has a DOI link. Every data point is traceable to its source. The entire process is independently verifiable.
+
+**DOI for every reference.** All articles must include a clickable DOI link (`https://doi.org/...`). If no DOI exists, provide PMID link or most direct URL. No exceptions.
 
 **Two reviewers minimum.** Screening, extraction, and quality assessment must be performed independently by at least two reviewers. Document inter-rater reliability.
 
@@ -220,6 +249,32 @@ library(estmeansd)   # median/IQR to mean/SD conversion (Wan et al.)
 
 **Never vote-count.** Do not summarize results by counting statistically significant studies. Report direction and magnitude of effects.
 
+**AI honesty.** Claude cannot access paywalled articles. This limitation must be disclosed. The human researcher is responsible for full-text retrieval. Claude works from abstracts (via PubMed API) and from PDFs/data provided by the researcher.
+
+---
+
+## Full-Text Access: What Claude Can and Cannot Do
+
+### Claude CAN:
+- Search PubMed and retrieve abstracts, metadata, and DOIs (via MCP tools)
+- Read open-access full-text articles from PubMed Central (via `get_full_text_article`)
+- Search ClinicalTrials.gov for trial data (via MCP tools)
+- Read PDFs provided by the researcher (via pdf skill)
+- Perform statistical analysis from extracted numerical data
+- Generate R code for meta-analysis, forest plots, funnel plots
+
+### Claude CANNOT:
+- Access articles behind publisher paywalls
+- Bypass institutional login requirements
+- Substitute abstract-only reading for full-text data extraction
+
+### The Workflow:
+1. Claude identifies articles and retrieves abstracts/metadata with DOIs
+2. **Human researcher obtains full-text PDFs** (institutional access, ILL, author contact, preprints)
+3. Claude reads the provided PDFs and extracts data
+4. Claude performs statistical analysis from the extracted data
+5. All access methods and limitations are disclosed in the manuscript
+
 ---
 
 ## Dependencies
@@ -227,5 +282,7 @@ library(estmeansd)   # median/IQR to mean/SD conversion (Wan et al.)
 - **R** (≥ 4.0) with packages: `meta`, `metafor`, `robvis`, `mada`, `esc`, `dmetar`
 - **docx skill** — for protocol, manuscript, and table generation
 - **xlsx skill** — for data extraction forms and GRADE tables
-- **pdf skill** — for reading full-text articles
+- **pdf skill** — for reading full-text articles provided by the researcher
 - **PRISMA templates** — included in `templates/` directory
+- **PubMed MCP tools** — for article search, abstract retrieval, DOI resolution, and open-access full-text retrieval
+- **Clinical Trials MCP tools** — for trial search, protocol data, and endpoint analysis

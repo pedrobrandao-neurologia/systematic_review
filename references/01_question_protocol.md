@@ -138,6 +138,25 @@ When creating the protocol document, use the docx skill. Structure with proper H
 
 ---
 
+## Transparency & Output Requirements
+
+### Required output file: `outputs/01_PICO_protocol_YYYY-MM-DD.md`
+
+This file must document every decision made during protocol development, including:
+- The PICO/PICOTS table with rationale for each element
+- Eligibility criteria with justification for each criterion
+- Decision log explaining framework choice, review type, and any scope changes
+- Protocol registration details with direct URL link
+
+### AI Assistance Disclosure
+
+If Claude assisted in protocol development, document:
+- Which elements Claude suggested vs. which the researcher defined
+- Any modifications made to Claude's suggestions
+- Rationale for accepting or rejecting suggestions
+
+---
+
 ## Deliverable Checklist
 
 ```
@@ -149,4 +168,7 @@ Phase 1 checklist:
 □ Protocol drafted following PRISMA-P
 □ Protocol registered (PROSPERO or equivalent)
 □ Registration number recorded
+□ Output file generated: outputs/01_PICO_protocol_YYYY-MM-DD.md
+□ Decision log included with rationale for all choices
+□ AI assistance documented (if applicable)
 ```
