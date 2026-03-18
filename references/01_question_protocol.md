@@ -50,15 +50,48 @@ When helping the user define their PICOTS, produce a structured table:
 
 ---
 
+## Defining Interventions and Comparators (MECIR C7)
+
+**Imprecise description of interventions and comparators is one of the most common errors in protocols** (Cochrane quality screening). The protocol must specify:
+
+### Intervention description
+
+| Element | What to specify | Example |
+|---------|----------------|---------|
+| Type/class | Broad category and specific agent(s) | "Selective serotonin reuptake inhibitors (SSRIs): fluoxetine, sertraline, paroxetine, citalopram, escitalopram" |
+| Dose/intensity | Eligible range or restrictions | "Any dose" or "≥20 mg/day fluoxetine equivalent" |
+| Mode of administration | Route, delivery method | "Oral administration only" |
+| Frequency and duration | Schedule, minimum treatment duration | "Daily administration for ≥8 weeks" |
+| Eligible providers | Who delivers the intervention | "Prescribed by licensed physician" (or "any provider") |
+| Co-interventions | What is allowed alongside the intervention | "Co-interventions permitted if equal across arms. Studies where the co-intervention is the variable of interest are excluded" |
+
+### Comparator description
+
+Specify explicitly:
+- **Type of control:** inactive (placebo, sham, no treatment, waitlist) or active (another intervention, standard care, different dose)
+- **If active comparator:** apply same level of detail as intervention description
+- **Co-intervention requirement:** state whether co-interventions must be balanced across arms
+
+### Avoiding signal dilution
+
+**Do not formulate an overly broad question when the effect is expected to be subgroup-specific.** If the signal of interest affects a specific demographic (e.g., young males), dose range, or product variant, the question must be stratified accordingly. Analyzing the entire population dilutes the effect (Prasad, 2024).
+
+Pre-specify stratification variables when:
+- The intervention effect is known to vary by dose, product, or formulation
+- Biological plausibility suggests differential effects by age, sex, or disease severity
+- Safety signals are subgroup-specific (e.g., adverse events in a particular demographic)
+
+---
+
 ## Defining Eligibility Criteria
 
 Structure as two separate lists. **Exclusion criteria must not be the inverse of inclusion criteria.**
 
 ### Inclusion criteria
 - Population: [derived from P]
-- Intervention/exposure: [derived from I]
-- Comparator: [derived from C, if applicable]
-- Outcomes: [studies must report at least one pre-specified outcome]
+- Intervention/exposure: [derived from I — with specifications from section above]
+- Comparator: [derived from C, if applicable — with type of control specified]
+- Outcomes: [studies must report at least one pre-specified outcome — see Outcome Hierarchization below]
 - Study design: [derived from T — specify minimum level of evidence]
 - Language: [recommend no restriction per Cochrane; if restricted, justify]
 - Publication period: [if applicable, justify]
@@ -70,6 +103,110 @@ Structure as two separate lists. **Exclusion criteria must not be the inverse of
 - Methodological exclusions: [e.g., studies without a control group if C is required]
 
 **Important:** If inclusion criteria specify RCTs only, do NOT list "exclusion of observational studies" — that is redundant.
+
+### Outcomes as inclusion criteria: caution required
+
+**Do NOT exclude studies solely because they did not report a specific outcome** — the outcome may have been measured but not published (selective outcome reporting). If you choose to use outcomes as an inclusion criterion:
+1. Provide explicit justification for this decision
+2. Distinguish between "outcome not measured" (legitimate exclusion) and "outcome not reported" (contact authors before excluding)
+3. Document this decision in the protocol's decision log
+
+---
+
+## Outcome Definition and Hierarchization
+
+**Inadequate outcome definition is a major source of errors in protocols** (Cochrane quality screening). Poorly defined outcomes lead to inconsistent extraction, biased selection, and unit-of-analysis problems.
+
+### Categorization
+
+Categorize each outcome as:
+- **Critical** — essential for decision-making; must be included in the Summary of Findings (SoF) table and assessed with GRADE
+- **Important** — relevant but not decisive; may be included in SoF if space permits
+
+Include at least one **adverse event/harm** outcome among critical outcomes to ensure a balanced assessment of benefits and risks.
+
+### Outcome specification table
+
+For each outcome, pre-specify:
+
+| Element | What to specify | Example |
+|---------|----------------|---------|
+| Domain | The construct being measured | "Depression severity" |
+| Instruments | Eligible measurement tools, in order of preference | "1st: HAM-D; 2nd: MADRS; 3rd: BDI-II; 4th: PHQ-9" |
+| Hierarchy rationale | Why this order of preference | "Clinician-rated scales preferred over self-report; HAM-D most widely validated" |
+| Timepoints | Eligible follow-up periods with definitions | "Short-term: ≤12 weeks; Medium-term: 13–26 weeks; Long-term: >26 weeks" |
+| Primary timepoint | Which timepoint is used for the main analysis | "Short-term (closest to 8 weeks)" |
+| Scale direction | Higher = better or worse | "Lower scores = less depression = better" |
+| Clinically meaningful difference | Minimum important difference (MID) | "≥3 points on HAM-D" |
+| Data type | Continuous (mean, SD, n) or dichotomous (events, total) | "Continuous (mean change from baseline)" |
+
+### Hierarchy of measures
+
+When a study reports multiple instruments for the same outcome domain, the hierarchy prevents arbitrary selection:
+
+1. Use the instrument highest in the pre-specified hierarchy
+2. If the highest-ranked instrument is not reported, move to the next
+3. If no pre-specified instrument is reported, use the most widely validated instrument available
+4. Document which instrument was used for each study and why
+
+### Consistency across protocol sections
+
+Outcome names and definitions must be consistent across:
+- Eligibility criteria (Section: Outcomes)
+- Risk of bias assessment (which outcomes will be assessed with RoB 2)
+- GRADE assessment (which outcomes will be graded)
+- Summary of Findings table (which outcomes will appear)
+
+---
+
+## Health Equity Assessment
+
+**All protocols should declare whether health equity will be considered** (Cochrane focused review format requirement).
+
+### If equity WILL be assessed:
+
+1. **Define populations experiencing inequities** relevant to the condition and intervention
+   - Consider: sex/gender, age, race/ethnicity, socioeconomic status, geographic location (urban/rural), disability, education level, health insurance status
+2. **Specify methods** for assessing equity (e.g., subgroup analyses by equity variables, narrative description of population representation)
+3. **Describe reporting** — how equity findings will be presented (table of representation, subgroup results, discussion section)
+
+### If equity will NOT be assessed:
+- Provide explicit justification (e.g., "The intervention is not expected to have differential effects by equity-relevant variables, and insufficient data are available to support meaningful subgroup analyses")
+
+### Equity documentation template
+
+```
+## Health Equity Assessment Plan
+
+### Equity-relevant populations:
+- [Population 1]: [Why relevant to this review]
+- [Population 2]: [Why relevant to this review]
+
+### Assessment methods:
+- [ ] Subgroup analysis by [variable]
+- [ ] Descriptive assessment of population representation
+- [ ] Narrative discussion of equity implications
+
+### Reporting:
+- Representation table comparing expected vs observed population characteristics
+- Equity considerations discussed in Discussion section
+```
+
+---
+
+## Consumer and Stakeholder Involvement
+
+**The protocol should document stakeholder engagement** (Cochrane focused review format requirement).
+
+| Element | What to document |
+|---------|-----------------|
+| Who is involved | Patients, caregivers, clinicians, policymakers, methodologists, other researchers |
+| Why they are involved | Ensure relevance of question, outcomes, and interpretation |
+| In which aspects | Question formulation, outcome selection, interpretation of results, plain language summary |
+| Mode of involvement | Meetings, surveys, email consultation, co-authorship |
+| Level of involvement | Consultation, collaboration, or co-production |
+
+If consumer involvement was **not** planned, state this explicitly with justification.
 
 ---
 
@@ -163,8 +300,19 @@ If Claude assisted in protocol development, document:
 Phase 1 checklist:
 □ Research question formulated using appropriate framework
 □ PICOTS table completed
+□ Question is sufficiently stratified (not diluting expected signals in heterogeneous populations)
+□ Intervention described with full specificity (type, dose, frequency, duration, mode, providers, co-interventions)
+□ Comparator type specified (active/inactive) with same level of detail
 □ Inclusion and exclusion criteria defined (non-redundant)
+□ Outcomes categorized as critical or important
+□ At least one adverse event/harm outcome included as critical
+□ Outcome hierarchy specified for when studies report multiple instruments per domain
+□ Clinically meaningful difference (MID) defined for each primary outcome
+□ Timepoints defined and classified (short/medium/long-term)
+□ If outcomes used as inclusion criteria: justification provided, "not measured" vs "not reported" distinguished
 □ Review type identified (effectiveness, diagnostic, prognostic, etc.)
+□ Health equity assessment declared (plan or justification for not assessing)
+□ Consumer/stakeholder involvement documented (who, why, how, which aspects)
 □ Protocol drafted following PRISMA-P
 □ Protocol registered (PROSPERO or equivalent)
 □ Registration number recorded
