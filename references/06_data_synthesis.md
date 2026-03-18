@@ -75,7 +75,7 @@
 
 ## Statistical Models
 
-### Fixed-effect model
+### Fixed-effect (common-effect) model
 - Assumes one true effect common to all studies
 - Variation between studies is due solely to sampling error
 - Weights studies by inverse variance (favors larger studies)
@@ -87,12 +87,32 @@
 - Distributes weight more evenly (smaller studies get relatively more weight)
 - Use when: clinical/methodological heterogeneity expected (broader PICO)
 - Default recommendation for most medical meta-analyses
+- **Caution:** random-effects gives relatively more weight to small studies; in the presence of small-study effects or publication bias, this can amplify biased estimates
 
 ### Model selection rationale
-Choose BEFORE seeing heterogeneity statistics. Base on:
-1. Similarity of studies in PICO elements
-2. Whether the goal is to generalize beyond included studies (→ RE) or estimate a specific effect (→ FE)
-3. Run both as sensitivity analysis to check robustness
+
+**CRITICAL: Do NOT use I² or Q statistics to choose between models.** This is one of the most common analytical errors in systematic reviews (Kanellopoulou et al., 2025; Cochrane Handbook Chapter 10).
+
+**Why I²-based switching is wrong:**
+- Q and I² have low power when studies are few or small — a non-significant Q does NOT mean homogeneity
+- Switching models based on I² thresholds (e.g., "FE if I² < 50%, RE otherwise") makes the analysis data-dependent and introduces bias
+- The model choice should reflect the **conceptual question**, not the observed heterogeneity
+
+**Correct approach — choose BEFORE seeing heterogeneity statistics, based on:**
+1. **Clinical reasoning:** Do you expect the true effect to vary across studies due to differences in populations, interventions, settings, or study conduct? If yes → random-effects.
+2. **Goal of inference:** Estimate the effect in a specific population (→ FE) or generalize to a range of populations (→ RE)?
+3. **Pre-specify in the protocol** — document the rationale
+4. **Run both models as sensitivity analysis** to assess robustness
+5. **Consider small-study effects:** if publication bias is suspected, be cautious with RE (it gives more weight to small, potentially biased studies)
+
+### Effect Measure Selection: MD vs SMD
+
+| Situation | Use | Rationale |
+|-----------|-----|-----------|
+| All studies use the same outcome scale | MD (Mean Difference) | Clinically interpretable in original units |
+| Studies use different scales for the same construct | SMD (Standardized Mean Difference) | Standardizes across scales; use Hedges' g |
+| Only one study for an outcome | MD only | SMD is meaningless for a single study — there is nothing to standardize across |
+| SMD results need interpretation | Convert back to a familiar scale or use Cohen's benchmarks | SMD alone is not clinically interpretable. Cohen's d: 0.2 = small, 0.5 = moderate, 0.8 = large |
 
 ---
 
@@ -198,6 +218,89 @@ forest(m,
 
 ---
 
+## Unit-of-Analysis Errors: Prevention and Handling
+
+Unit-of-analysis errors occur when participants are counted more than once in a meta-analysis, inflating precision and potentially biasing the pooled estimate. Three common sources require specific handling.
+
+### Multiarm trials
+
+When a study has multiple intervention arms compared to a single control arm, including each comparison separately **double-counts** control participants.
+
+**Approaches (in order of preference):**
+
+| Approach | When to use | How |
+|----------|-------------|-----|
+| **Combine intervention arms** | When intervention arms are sufficiently similar | Sum events and N across intervention arms; compare combined group to control |
+| **Select most relevant arm** | When one arm clearly matches the review question best | Include only the most relevant comparison; document the rationale |
+| **Split the shared control** | When intervention arms must remain separate | Divide control events and N proportionally across comparisons (for dichotomous: split events and N; for continuous: divide N, keep mean and SD unchanged). **Note:** splitting violates randomization — use only if other approaches are infeasible |
+| **Network meta-analysis** | When comparing multiple interventions is the goal | Preserves all arms and accounts for within-study correlation |
+
+```r
+# Example: Combining two intervention arms for dichotomous data
+# Study C has 3 arms: Drug A (30/100), Drug B (25/95), Placebo (15/100)
+# Combined intervention: events = 30+25 = 55, N = 100+95 = 195
+# Compare: 55/195 vs 15/100
+
+# Example: Splitting control arm for dichotomous data
+# Comparison 1 (Drug A vs Placebo_half): 30/100 vs 8/50
+# Comparison 2 (Drug B vs Placebo_half): 25/95 vs 7/50
+# Note: control 15 events split as ~8 and ~7 (proportional); N=100 split as 50+50
+```
+
+### Cluster-randomized trials
+
+In cluster RCTs, the unit of randomization is the cluster (school, clinic, community), not the individual. Including unadjusted data inflates precision.
+
+**Adjustment method:**
+1. Obtain the ICC (intra-cluster correlation coefficient) and average cluster size (m)
+2. Calculate the design effect: DE = 1 + (m − 1) × ICC
+3. Calculate effective sample size: N_effective = N / DE
+4. For dichotomous data: divide both events and total by DE
+5. **Add a footnote to the forest plot** documenting the adjustment
+
+```r
+# Example: Cluster RCT with ICC = 0.05, average cluster size m = 20
+# Design effect = 1 + (20-1) * 0.05 = 1.95
+# If N = 400 → effective N = 400/1.95 ≈ 205
+# If events = 60 → adjusted events = 60/1.95 ≈ 31
+```
+
+**Detection:** If the sample sizes in the forest plot match the raw (unadjusted) N from a known cluster RCT, the adjustment was likely not applied.
+
+### Cross-over trials
+
+Cross-over trials measure the same participants under both conditions. Analyzing as parallel-group data ignores the paired nature and underestimates precision.
+
+**Preferred handling:**
+1. Use the paired analysis (mean difference and SE of within-person differences) if reported
+2. If only parallel-group summary data available, impute the correlation using: SE_paired = √(SE_A² + SE_B² − 2 × r × SE_A × SE_B), with r estimated from similar studies or assumed conservatively (e.g., r = 0.5)
+3. See Cochrane Handbook Section 23.2 for detailed guidance
+
+### Multiple timepoints from the same study
+
+When a forest plot shows subgroups by timepoint (e.g., 4, 8, 12 weeks) and the same participants contribute to each timepoint:
+
+- **Do NOT include all timepoints in a single pooled estimate** — this double/triple-counts participants
+- **Options:** (a) select a single primary timepoint per study (pre-specified); (b) present subgroups by timepoint with the overall pooled estimate **disabled**; (c) use methods for correlated data
+
+---
+
+## Forest Plot Visual Inspection Checklist
+
+**Before accepting any forest plot as final, systematically check for these patterns** (Cochrane editorial quality screening):
+
+| What to check | Red flag | Likely cause | Action |
+|----------------|----------|-------------|--------|
+| Study pointing opposite direction to all others | Single study with CI not overlapping any other, plus I² > 90% | Swapped intervention/control data, or omitted negative sign | Verify data entry against source article |
+| Study with disproportionate weight | Weight >90% for a study with moderate sample size, while larger studies have <5% weight | SE entered as SD | Verify variability metric against source. SD = SE × √n |
+| Extreme outlier | Study effect far from all others, CI does not overlap with any other study | Data entry error, SE/SD confusion, genuinely different population, or omitted negative sign | Verify all extracted data. Conduct sensitivity analysis ±outlier. If legitimate, discuss in text |
+| Same study appearing multiple times | Study ID appears in >1 row of the same forest plot without explicit labeling as separate outcomes | Unit-of-analysis error (multiarm or multiple timepoints) | Apply multiarm handling or select one timepoint |
+| Pooled estimate at bottom of subgrouped plot | Overall diamond present when subgroups represent correlated data (same participants at different timepoints) | Double/triple counting | Disable overall pooled estimate or use one timepoint per study |
+| Text-forest plot discrepancy | Effect estimates, absolute risks, or sample sizes in the text differ from forest plot values | Reporting error or outdated text after re-analysis | Reconcile text with forest plot; update whichever is incorrect |
+| Methods-results inconsistency | Methods state MD but forest plot shows SMD, or methods state RE but forest uses FE | Analytical deviation from protocol | Use the pre-specified method, or document and justify deviation |
+
+---
+
 ## Heterogeneity Assessment
 
 ### Statistics
@@ -219,10 +322,34 @@ forest(m,
 
 ## Subgroup and Sensitivity Analyses
 
-### Subgroup analyses (pre-specified in protocol)
+### Subgroup analyses: requirements and common errors
+
+**Subgroup analyses are hypothesis-generating, never confirmatory.** Four errors are especially prevalent (Cochrane Handbook Chapter 10; Donegan et al., 2015):
+
+| Error | Why it's wrong | Correct approach |
+|-------|---------------|-----------------|
+| **Post-hoc subgroups** | Subgroups defined after seeing results inflate false-positive rate (Type I error) | Pre-specify all subgroup analyses in the protocol with clinical rationale |
+| **Interpreting by individual subgroup significance** | "Effect present in subgroup A (p < 0.05), absent in B (p > 0.05), therefore A benefits more" — this is logically invalid | Use the **formal test for subgroup differences** (interaction test). Only when p_interaction < 0.10 is there evidence of a subgroup effect |
+| **Too few studies per subgroup** | Subgroup analysis with 2–3 studies per subgroup has no power to detect real differences | Recommend ≥10 studies per subgroup for meaningful results. With fewer, report descriptively only |
+| **Subgroups applied to all outcomes** | Multiplying comparisons across many outcomes increases false-positive risk | Restrict subgroup analyses to primary outcomes. Apply to secondary outcomes only with strong justification |
+
+**Criteria for interpreting subgroup results** (Richardson, Garner & Donegan, 2019):
+1. Is the subgroup effect statistically significant (p_interaction < 0.10)?
+2. Was the subgroup pre-specified with a directional hypothesis?
+3. Is there biological or clinical plausibility for the interaction?
+4. Is there consistent evidence from other studies or domains?
+5. Is residual heterogeneity within each subgroup reduced?
+6. Are the subgroups similar in number of studies and participants?
+7. Could confounding explain the apparent subgroup difference?
+
+### Subgroup analysis in R
 ```r
-# Subgroup by variable
-update(m, subgroup = variable_name, print.subgroup.name = TRUE)
+# Subgroup by variable — ALWAYS check the interaction test
+m_sub <- update(m, subgroup = variable_name, print.subgroup.name = TRUE)
+# The output includes:
+# - Test for subgroup differences (Q_between, df, p) ← THIS is the interaction test
+# - I² within each subgroup ← check if heterogeneity is reduced
+# - Individual subgroup estimates ← do NOT interpret these in isolation
 ```
 
 Common subgroup variables: study design, risk of bias, intervention dose, disease severity, geographic region, follow-up duration.
@@ -321,23 +448,64 @@ The R script must:
 
 ---
 
+## Interpretation Consistency Rules
+
+**Apply these rules uniformly to every outcome, regardless of whether the result favors or disfavors the intervention:**
+
+### Rule 1: Same criteria, every time
+Pre-specify what constitutes a "clinically meaningful" effect for each outcome before seeing results. For example: "An MD of ≥3 points on the UPDRS-III is considered clinically meaningful." Apply this threshold consistently.
+
+### Rule 2: CI interpretation, not just point estimates
+- CI excludes null AND crosses clinical significance threshold → "clinically significant effect"
+- CI excludes null but effect is below clinical significance threshold → "statistically significant but clinically uncertain"
+- CI crosses null → "consistent with both benefit and harm" (do NOT say "no effect")
+- CI crosses null but is very wide → "evidence is very uncertain"
+- CI crosses null but is narrow around null → "likely no meaningful effect"
+
+### Rule 3: Never say "no effect" from imprecise evidence
+A non-significant result from a few small studies means "the evidence is insufficient to determine whether there is an effect." It does NOT mean "the intervention has no effect." Formulate as: "The evidence is uncertain about the effect of [intervention] on [outcome]."
+
+### Rule 4: Absolute effects alongside relative effects
+For every dichotomous outcome, present both:
+- Relative effect: RR = 0.75 (95% CI: 0.60–0.94)
+- Absolute effect: 50 fewer per 1000 (95% CI: 12 to 80 fewer)
+
+Absolute effects make clinical relevance tangible, especially for decision-makers.
+
+### Rule 5: Heterogeneity context
+- I² = 0% does NOT guarantee homogeneity (low power with few studies)
+- I² = 70% does NOT invalidate pooling — investigate sources first, then decide
+- Always report the prediction interval alongside I² — it shows the range of plausible true effects across settings
+- If I² ≈ 100%, question whether the studies are measuring the same thing at all. A forced pooled estimate may not represent any real population.
+
+### Rule 6: Conflicts of interest awareness
+Note and discuss substantial conflicts of interest in primary studies. When studies funded by industry or with conflicted authors show different results from independent studies, this should be explicitly discussed and may warrant sensitivity analysis.
+
+---
+
 ## Deliverable Checklist
 
 ```
 Phase 6 checklist:
 □ Decision to pool or not justified
-□ Effect measure selected with rationale
-□ Statistical model selected a priori (FE vs RE)
+□ Effect measure selected with rationale (MD vs SMD correctly applied)
+□ Statistical model selected a priori (FE vs RE) — NOT based on I² thresholds
 □ Meta-analysis performed with appropriate R code
 □ Forest plot(s) generated for each outcome
+□ FOREST PLOT VISUAL INSPECTION completed (see checklist above)
+□ SD vs SE verified for all studies (especially highest-weight study)
 □ Heterogeneity assessed (I², τ², Q, prediction interval)
-□ Subgroup analyses performed (pre-specified)
+□ Unit-of-analysis errors checked (multiarm, cluster, cross-over, multiple timepoints)
+□ Subgroup analyses performed (pre-specified, interaction test reported)
 □ Sensitivity analyses performed (leave-one-out, RoB exclusion, model comparison)
 □ Publication bias assessed (funnel plot + Egger/Peters if ≥10 studies)
 □ If narrative synthesis: SWiM guidelines followed
 □ All results documented with effect sizes, CIs, and heterogeneity statistics
+□ Interpretation consistency rules applied to all outcomes
+□ Both relative and absolute effects reported for dichotomous outcomes
 □ Output file generated: outputs/06_meta_analysis_results_YYYY-MM-DD.md
 □ R code saved: outputs/06_R_code_YYYY-MM-DD.R
 □ Every data point traceable via DOI to source article
 □ Forest plot data matches extraction spreadsheet exactly
+□ Data entry verified: highest-weight study checked against source; 1 random study per outcome verified
 ```

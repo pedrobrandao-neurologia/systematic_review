@@ -251,6 +251,93 @@ Every phase must produce a structured, timestamped output file in the `outputs/`
 
 **AI honesty.** Claude cannot access paywalled articles. This limitation must be disclosed. The human researcher is responsible for full-text retrieval. Claude works from abstracts (via PubMed API) and from PDFs/data provided by the researcher.
 
+**Error prevention is systematic, not optional.** Common statistical errors in meta-analyses follow recognizable patterns and are preventable through structured verification. Every phase includes explicit checks against known error patterns (see Error Prevention Framework below).
+
+**Interpret with consistency.** Apply the same interpretive criteria to all results, regardless of whether they favor or disfavor the intervention. Pre-specify interpretation criteria before seeing results. A review's strength lies in consistent, unbiased application of pre-specified rules.
+
+**Absence of evidence ≠ evidence of absence.** A non-significant result from a meta-analysis of few, small studies does not prove the intervention has no effect. It means the evidence is insufficient to detect an effect, if one exists. Communicate uncertainty honestly.
+
+---
+
+## Error Prevention Framework
+
+**This framework runs in parallel with all phases.** It is based on the most common errors identified by Cochrane editorial quality screening teams (Kanellopoulou, Dwan & Richardson, 2025; Cochrane MECIR standards) and systematic review methodology literature.
+
+### Category 1: Data Entry & Extraction Errors (Phases 4–6)
+
+| Error | Detection method | Prevention |
+|-------|-----------------|------------|
+| **SD ↔ SE confusion** | Check if SE was accidentally entered as SD: SE = SD/√n, so SE is always smaller. A study with implausibly small "SD" relative to others likely used SE. Check if study weight is disproportionately large relative to sample size. | Verify against source article. Document which metric the study reports. Apply conversion formula: SD = SE × √n. |
+| **Swapped intervention/control data** | A single study pointing in the opposite direction with extreme I² (>90%) and no clinical explanation. | Cross-check group labels against the original article. Verify that intervention and control columns match the study's arm assignments. |
+| **Omitted negative sign** | A study result appears on the wrong side of the forest plot. | Verify the direction of all effect estimates against the source article, especially for scales where lower = better. |
+| **Double-counting participants** | Same participants appear in multiple subgroups/timepoints in one forest plot; the pooled estimate includes all subgroups. | When multiple timepoints exist: disable the overall pooled estimate, or select one timepoint per study, or use methods for correlated data. |
+| **Transcription errors** | Random spot-checks of extracted data against source articles reveal discrepancies. | Independent dual extraction. For primary outcomes, verify the study with the largest weight against its source article. Randomly verify one additional study per outcome. |
+
+### Category 2: Analytical Errors (Phase 6)
+
+| Error | Detection method | Prevention |
+|-------|-----------------|------------|
+| **Using I² to choose between fixed/random-effects model** | The methods section describes switching models based on I² thresholds (e.g., "FE if I² < 50%, RE if I² ≥ 50%"). | Choose the model a priori based on clinical reasoning: do you expect the true effect to vary across studies? If yes → random-effects. Run both as sensitivity analysis. |
+| **Unit-of-analysis error: multiarm trials** | A study appears multiple times in the same forest plot with the shared control arm counted in full each time. | Combine intervention arms into a single group, or split the shared control arm (events and N) proportionally, or use methods that account for correlation. See Phase 6 for detailed guidance. |
+| **Unit-of-analysis error: cluster RCTs** | Sample sizes in forest plot match raw (unadjusted) sample sizes from a cluster-randomized trial. | Adjust for clustering using ICC and average cluster size (effective sample size). Add footnote documenting the adjustment. |
+| **Unit-of-analysis error: cross-over trials** | Cross-over data entered as if from a parallel-group trial. | Use paired analysis (mean difference and SE of within-person differences). If unavailable, use parallel-group data with appropriate imputation of correlation. |
+| **Inappropriate SMD with single study** | SMD used when only one study measures an outcome, or when all studies use the same scale. | Use MD when all studies use the same scale. SMD is only meaningful when standardizing across different scales. Never report SMD for a single study. |
+| **Subgroup analysis errors** | Post-hoc subgroups without protocol justification; interpretation based on individual subgroup significance rather than interaction test; <10 studies per subgroup. | Pre-specify subgroups in protocol. Use the formal test for subgroup differences (interaction test). Require ≥10 studies for meaningful subgroup analysis. Restrict subgroup analyses to primary outcomes. |
+
+### Category 3: Interpretation Errors (Phase 7)
+
+| Error | Detection method | Prevention |
+|-------|-----------------|------------|
+| **Over-emphasis on statistical significance** | Conclusions framed as "significant" or "not significant" without discussing effect magnitude and clinical relevance. | Report effect sizes with CIs. Discuss absolute and relative effects. Use GRADE-calibrated language. |
+| **Claiming "no effect" from imprecise evidence** | Wide CI crossing null from few small studies interpreted as "evidence of no effect." | Distinguish "no evidence of effect" from "evidence of no effect." State: "the evidence is uncertain about whether..." |
+| **Inconsistent interpretation across outcomes** | Same CI width/pattern interpreted as "evidence of benefit" for one outcome but "inconclusive" for another without justification. | Apply identical interpretive criteria to all outcomes. Pre-specify thresholds for clinical importance. |
+| **Ignoring absolute effects** | Only relative effects (RR, OR) reported without absolute risk differences. | Always present both relative and absolute effects in SoF tables. Absolute effects make clinical relevance tangible. |
+| **GRADE language mismatch** | Conclusions use language that does not match the GRADE certainty level (e.g., definitive claims with low-certainty evidence). | Use the GRADE language framework: High → "reduces/improves"; Moderate → "probably reduces"; Low → "may reduce"; Very low → "very uncertain about the effect." |
+
+### Category 4: Protocol & Design Errors (Phase 1)
+
+| Error | Detection method | Prevention |
+|-------|-----------------|------------|
+| **Vague intervention/comparator description** | Protocol does not specify dose, route, frequency, duration, or co-interventions. | Use structured description: type, dose, frequency, duration, mode of delivery, eligible providers, co-intervention rules. |
+| **Outcomes not hierarchized** | No hierarchy for when a study reports multiple instruments for the same construct. | Pre-specify a hierarchy of preferred instruments per outcome domain. |
+| **Outcomes used as inclusion criterion without justification** | Studies excluded because they did not report the outcome of interest, when the outcome may have been measured but not published. | Distinguish "not measured" from "not reported." Contact authors for unreported data. Justify if outcomes are used as inclusion criteria. |
+| **Diluting the signal by not stratifying** | The review question is too broad, combining heterogeneous populations/doses/products without pre-specified stratification. | Define the question precisely (PICO + T). Pre-specify stratification by demographic, dose, product, or severity subgroups when the signal may be group-specific. |
+| **Missing equity and consumer involvement** | Protocol lacks consideration of health equity dimensions and stakeholder engagement. | Declare whether equity will be assessed. Define affected populations. Describe consumer involvement (who, why, how, which stages). |
+
+### Verification Workflow (Applied at Phase 6–7)
+
+```
+For every meta-analysis before finalizing:
+
+1. VISUAL INSPECTION of forest plot:
+   □ Any study pointing in the opposite direction? → Verify data entry
+   □ Any study with disproportionate weight relative to sample size? → Check SD vs SE
+   □ Any extreme outlier? → Investigate cause; run sensitivity analysis ± outlier
+   □ Same study appearing multiple times? → Check for unit-of-analysis error
+   □ I² > 90% without clinical explanation? → Check for data entry errors first
+
+2. DATA VERIFICATION:
+   □ For primary outcomes: verify the highest-weight study against source article
+   □ Randomly verify 1 additional study per outcome
+   □ Confirm all SD values are plausible (not SE)
+   □ Confirm group labels (intervention/control) match source articles
+   □ Confirm scale direction is consistent across studies
+
+3. ANALYTICAL CHECKS:
+   □ Model choice (FE/RE) was pre-specified, not based on I²
+   □ Multiarm trials handled without double-counting
+   □ Cluster/cross-over trials adjusted appropriately
+   □ SMD used only when scales differ AND >1 study
+   □ Subgroup analyses pre-specified, use interaction test, have ≥10 studies
+
+4. INTERPRETATION CHECKS:
+   □ GRADE language matches certainty level
+   □ Both relative and absolute effects reported
+   □ No "evidence of no effect" claims from imprecise data
+   □ Consistent interpretive criteria across all outcomes
+   □ Conflicts of interest in primary studies acknowledged
+```
+
 ---
 
 ## Full-Text Access: What Claude Can and Cannot Do

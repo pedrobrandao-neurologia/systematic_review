@@ -52,6 +52,40 @@ High certainty means confidence in the estimate — the effect may be large, sma
 
 ---
 
+## GRADE-Calibrated Language for Conclusions
+
+**The language used to describe results MUST match the GRADE certainty level.** Using definitive language with low-certainty evidence, or hedging language with high-certainty evidence, misleads readers (Glenton et al., 2010; Cochrane Handbook Chapter 14).
+
+### Language framework
+
+| GRADE certainty | Important effect detected | No important effect detected |
+|----------------|--------------------------|------------------------------|
+| **High** (⊕⊕⊕⊕) | "The intervention **reduces/improves** [outcome]" | "The intervention **results in little to no difference** in [outcome]" |
+| **Moderate** (⊕⊕⊕○) | "The intervention **probably reduces/improves** [outcome]" | "The intervention **probably results in little to no difference** in [outcome]" |
+| **Low** (⊕⊕○○) | "The intervention **may reduce/improve** [outcome]" | "The intervention **may result in little to no difference** in [outcome]" |
+| **Very low** (⊕○○○) | "The evidence is **very uncertain** about the effect of the intervention on [outcome]" | "The evidence is **very uncertain** about the effect of the intervention on [outcome]" |
+
+### Key rules
+
+1. **Very low certainty uses the same language regardless of direction** — the evidence is too uncertain to distinguish between effect and no effect
+2. **Never use definitive language ("X reduces Y") with moderate, low, or very low certainty**
+3. **Never say "no effect" when the evidence is low or very low certainty** — say "the evidence is uncertain"
+4. **Always specify the outcome** — "probably reduces mortality" not just "probably effective"
+5. **Include the effect magnitude** — "may reduce pain by 1.5 points on a 10-point scale" is more informative than "may reduce pain"
+
+### Common interpretation errors to avoid
+
+| Error | Example | Correction |
+|-------|---------|------------|
+| **Definitive claim with low certainty** | "The intervention reduces mortality" (GRADE: Low) | "The intervention **may reduce** mortality" |
+| **"No effect" from imprecise evidence** | "The analysis shows the intervention has no effect on pain" (3 small studies, wide CI) | "The evidence is **uncertain about whether** the intervention affects pain" |
+| **Emphasis on p-value over clinical meaning** | "The result was not statistically significant (p = 0.06)" | "The mean difference was 4.2 points (95% CI: −0.2 to 8.6). This CI is consistent with both a clinically meaningful benefit and no effect" |
+| **Ignoring absolute effects** | "RR = 0.75 (0.60–0.94), indicating a significant reduction" | "RR = 0.75 (0.60–0.94), corresponding to 50 fewer events per 1000 (95% CI: 12 to 80 fewer)" |
+| **Inconsistent interpretation** | Outcome A (RR 0.80, CI 0.65–0.98): "significant benefit"; Outcome B (RR 1.25, CI 1.02–1.54): "inconclusive" | Apply same criteria to both. Both CIs exclude null → both show "probable effect" at same certainty level |
+| **Absence of evidence = evidence of absence** | "Our meta-analysis of 3 studies (N=120) found no evidence that X affects Y, suggesting X is safe" | "The evidence is insufficient (3 studies, N=120, very low certainty) to determine whether X affects Y" |
+
+---
+
 ## Summary of Findings (SoF) Table
 
 ### Required elements per outcome
@@ -180,6 +214,14 @@ The manuscript must report all 27 PRISMA 2020 items. Key items by section:
 | Search strategy not provided | Full strategy for at least one database in methods or supplement |
 | No protocol registration mentioned | Report registration number or state "not registered" with justification |
 | Conclusions exceed evidence | Do not make treatment recommendations; state findings objectively |
+| GRADE language mismatch | Use calibrated language: "reduces" (High), "probably reduces" (Moderate), "may reduce" (Low), "very uncertain" (Very low) |
+| Only relative effects reported | Always include absolute effects (per 1000) in SoF tables for dichotomous outcomes |
+| "No effect" from imprecise evidence | Distinguish "no evidence of effect" (insufficient data) from "evidence of no effect" (precise null result). Use: "the evidence is uncertain about..." |
+| Inconsistent interpretation across outcomes | Apply identical criteria to all outcomes — same CI pattern must receive same interpretation |
+| Methods-results inconsistency | Verify that the methods described (model, effect measure, subgroups) match what was actually done in the analysis. Document all deviations in "Differences between protocol and review" |
+| Absolute risks don't match forest plot | Verify that proportions reported in text (e.g., "100% vs 25%") match the events/totals visible in the forest plot. Recalculate if needed |
+| Subgroup conclusions without interaction test | Never conclude a subgroup effect based on individual subgroup significance. Report the formal test for subgroup differences (interaction p-value) |
+| Post-hoc subgroups presented as pre-specified | All post-hoc analyses must be clearly labeled as such, with explicit acknowledgment of exploratory nature and increased Type I error risk |
 
 ---
 

@@ -52,9 +52,20 @@ What is the study design?
 - High risk of bias: at least one domain rated "High risk", or multiple "Some concerns"
 
 ### Important notes
-- Assess RoB **per outcome** (not per study) — detection and reporting biases may differ by outcome
+- **RoB 2 is a per-outcome tool, not per-study.** Each outcome at each timepoint must be assessed separately — different outcomes may have different blinding, measurement, and reporting risks. This is the most common error when using RoB 2 (Cochrane quality screening).
 - Do NOT create composite scores — report domain-level judgments
-- Provide supporting justification for each judgment
+- Provide supporting justification for each judgment with specific quotes or references to the source article
+- **Which outcomes must be assessed:** At minimum, assess all outcomes that will appear in the Summary of Findings (SoF) table and be graded with GRADE. The RoB 2 overall judgment feeds directly into the GRADE "risk of bias" domain.
+- **Subjective vs objective outcomes:** Blinding (D2, D4) may affect subjective outcomes (e.g., pain, quality of life) differently from objective outcomes (e.g., mortality, lab values). Assess each separately and document the rationale.
+
+### Common errors with RoB 2
+
+| Error | Why it's wrong | Correct approach |
+|-------|---------------|-----------------|
+| Treating RoB 2 as a study-level tool | Different outcomes within the same study may have different risk of bias profiles | Assess each outcome-timepoint separately |
+| Not specifying which outcomes were assessed | Reviewers cannot verify alignment with GRADE | List assessed outcomes explicitly; must match GRADE/SoF outcomes |
+| Adding/removing domains without justification | Alters the validated tool structure | Use all 5 domains. If a domain is not applicable, justify and rate as "Low risk" |
+| Conflating "no information" with "low risk" | Absence of evidence about bias does not mean low bias | Rate as "Some concerns" when information is insufficient to judge |
 
 ---
 
@@ -170,6 +181,20 @@ ggsave("rob_summary.png", width = 8, height = 4, dpi = 300)
 - Create a single composite quality score
 - Exclude studies based solely on quality scores
 - Use quality as the sole criterion for sensitivity analysis (pre-specify in protocol)
+- Omit RoB methods for non-randomized studies when the review includes them
+- Use RoB 1 domain modifications without clear justification
+
+### Non-randomized studies: reporting requirements
+
+When the review includes non-randomized studies (cohort, case-control, cross-sectional), the protocol and manuscript must describe the RoB assessment for these designs with the **same level of detail** as for RCTs:
+
+| Element | Requirement |
+|---------|-------------|
+| Tool selection | ROBINS-I (interventions), ROBINS-E (exposures), NOS, or JBI — specify which and why |
+| Assessors | ≥2 independent assessors, conflict resolution method |
+| Domains assessed | List all domains for the selected tool |
+| Author contact | Plan for obtaining missing information |
+| Integration with GRADE | Explain how non-randomized study risk of bias affects GRADE certainty (note: observational studies start at Low certainty) |
 
 ---
 
@@ -202,16 +227,20 @@ A peer reviewer must be able to:
 
 ```
 Phase 5 checklist:
-□ Appropriate RoB tool selected for study design
+□ Appropriate RoB tool selected for study design (RoB 2, ROBINS-I, NOS, QUADAS-2, etc.)
 □ Assessment performed independently by 2 reviewers
-□ Domain-level judgments recorded with supporting justification
+□ Domain-level judgments recorded with supporting justification (specific quotes/references)
+□ RoB 2 assessed PER OUTCOME (not per study) — each GRADE/SoF outcome assessed separately
+□ Subjective and objective outcomes assessed separately for blinding domains
 □ DOI included for every assessed study
 □ Source location (page/section) documented for each judgment
-□ Overall judgment derived per study (and per outcome if applicable)
+□ Overall judgment derived per outcome-timepoint
+□ Non-randomized studies: RoB methods reported with same detail as RCTs
 □ Disagreements resolved and documented
 □ Traffic light plot generated
 □ Summary plot generated
 □ Results table prepared for manuscript
 □ Sensitivity analysis planned for studies at high/unclear risk
+□ RoB judgments consistent with GRADE risk-of-bias domain assessments
 □ Output file generated: outputs/05_rob_assessment_YYYY-MM-DD.xlsx
 ```

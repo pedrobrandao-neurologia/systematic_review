@@ -145,13 +145,75 @@ If HR not directly reported, extract from Kaplan-Meier curves using Tierney et a
 
 ## Common Pitfalls
 
-- **Confusing SD with SE** — leads to overestimated precision and narrow CIs
-- **Mixing scales** — ensure all outcomes are in the same direction before pooling
+- **Confusing SD with SE** — leads to overestimated precision and narrow CIs (see detailed detection guide below)
+- **Swapping intervention and control groups** — reversing the data between groups produces a study effect in the opposite direction, artificially inflating heterogeneity (I² can reach >95%). Always cross-check group labels against the source article.
+- **Omitting negative signs** — forgetting a negative sign on a mean value places the result on the wrong side of the forest plot. Verify the direction of all effect estimates.
+- **Mixing scales** — ensure all outcomes are in the same direction before pooling. Document scale direction (higher = better or worse) for each instrument.
 - **Double counting** — when a study has multiple publications, extract from the most complete; do not include the same participants twice
+- **Unit-of-analysis errors in multiarm trials** — when a study has >2 arms, do NOT include the shared control arm multiple times in the same meta-analysis. Combine intervention arms or split the control proportionally. See Phase 6 for detailed guidance.
 - **Ignoring ITT vs per-protocol** — prefer intention-to-treat analysis; document which was used
 - **Extracting study conclusions** — extract raw data and effect estimates, not author interpretations
 - **Inconsistent timepoints** — decide a priori which timepoint(s) to extract; apply consistently
 - **Not recording "not reported"** — distinguish between "not reported" and "zero" or "none"
+- **Cluster RCT data without adjustment** — if the study is a cluster-randomized trial, record the ICC and cluster size alongside raw data. Flag the study for adjustment in Phase 6.
+- **Cross-over trial data** — record whether data comes from a paired or parallel analysis. Flag for appropriate handling in Phase 6.
+
+---
+
+## SD vs SE Detection and Verification
+
+**This is one of the most common and consequential errors in meta-analyses** (Kanellopoulou et al., 2025). Because SE = SD/√n, the SE is always smaller than the SD. Accidentally entering SE as SD inflates precision dramatically, giving the study disproportionate weight.
+
+### How to detect SD/SE confusion
+
+| Check | What to look for |
+|-------|-----------------|
+| **Read the source carefully** | Check table headers, footnotes, figure legends. Authors may report "mean ± SE" or "mean (SE)" — do not assume it is SD. |
+| **Plausibility check** | For a study with n = 100: if the reported "SD" seems ~10× smaller than SD values from similar-sized studies in the same meta-analysis, it may be SE. Verify: SD_expected ≈ reported_value × √n. |
+| **Weight check in forest plot** | Two studies with similar sample sizes should have roughly comparable weights. If one study receives vastly more weight (e.g., 95% vs 2%), the high-weight study likely has SE entered as SD. |
+| **Compare to known benchmarks** | For well-studied outcome instruments (e.g., UPDRS-III, HAM-D, SF-36), compare the reported SD to published normative data or to SDs from other studies using the same instrument. |
+
+### What to record in the extraction form
+
+For every continuous outcome data point, add:
+
+| Field | Value |
+|-------|-------|
+| Variability metric as reported | "SD" / "SE" / "95% CI" / "IQR" / "range" |
+| Original reported value | [the value from the article] |
+| Conversion applied? | Yes/No |
+| Conversion formula | e.g., "SD = SE × √n = 2.3 × √64 = 18.4" |
+| Final SD used in analysis | [the value entered into the meta-analysis] |
+| Source location | [page, table, figure] |
+
+### Verification rule
+
+**Before running any meta-analysis, verify SD values for all studies contributing to primary outcomes:**
+
+1. For the study assigned the **largest weight**: go back to the source article and confirm the variability metric
+2. For any study whose weight is **disproportionate to its sample size**: verify SD vs SE
+3. For any **outlier** in the forest plot: verify all extracted data against the source
+
+---
+
+## Multiarm Trial Data Extraction
+
+When extracting data from studies with >2 arms:
+
+1. **Record data from ALL relevant arms** in separate rows, clearly labeled
+2. **Flag the study** as multiarm in the extraction form (add column: "Multiarm study? Y/N")
+3. **Document which arms are relevant** to the review question
+4. **Do NOT split the control arm** at this stage — handle in Phase 6
+5. **Record the total N randomized to the shared arm** — this is needed to verify that double-counting is avoided
+
+| Field | Example |
+|-------|---------|
+| Study ID | Smith 2023 |
+| Multiarm study? | Yes (3 arms) |
+| Arms in study | Arm A: Drug high dose; Arm B: Drug low dose; Arm C: Placebo |
+| Arms relevant to review | A, B, C |
+| Shared arm | C (Placebo) — N = 50 |
+| Handling planned | Combine A + B vs C (see Phase 6) |
 
 ---
 
